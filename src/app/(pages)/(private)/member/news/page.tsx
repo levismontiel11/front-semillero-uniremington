@@ -8,13 +8,13 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 
+
 export default function MemberNewsPages() {
-  const news = useSelector((state: RootState) => state.news);
+  const news = useSelector((state: RootState) => state.news.news);
   const userAuth = useSelector((state: RootState) => state.auth.user);
 
-  const userNews = news.filter((n) =>
-    n.author.some((a) => a.userId === userAuth?.userId)
-  );
+
+  const userNews = news.filter((n) => n.authorId === userAuth?.userId);
 
   const allNews: News[] = userNews;
 
@@ -27,7 +27,7 @@ export default function MemberNewsPages() {
     return (
       (category ? n.category === category : true) &&
       (year ? new Date(n.date).getFullYear().toString() === year : true) &&
-      (keyword ? n.title.toLowerCase().includes(keyword.toLowerCase()) : true)
+      (keyword ? n.tittle.toLowerCase().includes(keyword.toLowerCase()) : true)
     );
   });
 
@@ -80,8 +80,8 @@ export default function MemberNewsPages() {
       {/* Listado de noticias */}
       {paginatedNews.length > 0 ? (
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {paginatedNews.map((news) => (
-            <NewsCard key={news.id} news={news} />
+          {paginatedNews.map((news, index) => (
+            <NewsCard key={index}  news={news} />
           ))}
         </div>
       ) : (

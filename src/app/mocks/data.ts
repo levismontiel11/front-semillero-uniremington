@@ -81,12 +81,12 @@ export const usersMock: User[] = [
 export const projectsMock: Project[] = [
   // Ingeniería de Sistemas - Inteligencia Artificial
   {
-    id: 1,
+    projectId: 1,
     tittle: "Sistema de IA para análisis de datos empresariales",
     description:
       "Desarrollo de modelos de machine learning para predecir tendencias de mercado en PYMEs.",
     leaderId: usersMock[1].userId,
-    researchesIds: [usersMock[0].userId, usersMock[1].userId],
+    researcherIds: [usersMock[0].userId, usersMock[1].userId],
     status: "En curso",
     creationDate: "2025-12-12",
     endDate: "2026-12-12",
@@ -100,12 +100,12 @@ export const projectsMock: Project[] = [
   },
   // Ingeniería de Sistemas - Desarrollo Web
   {
-    id: 2,
+    projectId: 2,
     tittle: "Plataforma web para gestión académica",
     description:
       "Aplicación responsive para la administración de cursos, calificaciones y asistencia.",
     leaderId: usersMock[1].userId,
-    researchesIds: [usersMock[0].userId, usersMock[1].userId],
+    researcherIds: [usersMock[0].userId, usersMock[1].userId],
     status: "Finalizado",
     creationDate: "2024",
     endDate: "2024",
@@ -119,12 +119,12 @@ export const projectsMock: Project[] = [
   },
   // Ingeniería de Sistemas - Seguridad informática
   {
-    id: 3,
+    projectId: 3,
     tittle: "Sistema de detección de intrusiones en red",
     description:
       "Implementación de un IDS basado en análisis de tráfico con inteligencia artificial.",
     leaderId: usersMock[0].userId,
-    researchesIds: [usersMock[0].userId, usersMock[1].userId],
+    researcherIds: [usersMock[0].userId, usersMock[1].userId],
     status: "En curso",
     creationDate: "2025",
     endDate: "2026",
@@ -138,12 +138,12 @@ export const projectsMock: Project[] = [
   },
   // Ingeniería de Sistemas - Transformación Digital
   {
-    id: 4,
+    projectId: 4,
     tittle: "Automatización de procesos administrativos",
     description:
       "Integración de RPA para reducir tiempos en trámites internos universitarios.",
     leaderId: usersMock[0].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "Finalizado",
     creationDate: "2023",
     endDate: "2023",
@@ -157,12 +157,12 @@ export const projectsMock: Project[] = [
   },
   // Contaduría Pública - Finanzas y gestión pública
   {
-    id: 5,
+    projectId: 5,
     tittle: "Optimización de presupuestos municipales",
     description:
       "Uso de modelos financieros para mejorar la distribución de recursos públicos.",
     leaderId: usersMock[2].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "En curso",
     creationDate: "2025",
     endDate: "2027",
@@ -176,14 +176,14 @@ export const projectsMock: Project[] = [
   },
   // Contaduría Pública - Auditoría digital
   {
-    id: 6,
+    projectId: 6,
     tittle: "Auditoría digital en entes públicos",
     description:
       "Implementación de sistemas de control interno con trazabilidad digital.",
     leaderId: usersMock[2].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "Finalizado",
-    creationDate: 2023,
+    creationDate: "2023",
     endDate: "2024",
     researchArea: researchLinesMocks[1].name,
     researchTopic: researchLinesMocks[1].topics[1].name,
@@ -195,12 +195,12 @@ export const projectsMock: Project[] = [
   },
   // Contaduría Pública - NIIF
   {
-    id: 7,
+    projectId: 7,
     tittle: "Implementación de NIIF para PYMEs",
     description:
       "Adaptación contable de empresas medianas a las Normas Internacionales de Información Financiera.",
     leaderId: usersMock[2].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "En curso",
     creationDate: "2025",
     endDate: "2028",
@@ -214,12 +214,12 @@ export const projectsMock: Project[] = [
   },
   // Contaduría Pública - Contabilidad y tecnología
   {
-    id: 8,
+    projectId: 8,
     tittle: "Contabilidad automatizada en la nube",
     description:
       "Desarrollo de un sistema cloud para registrar y analizar operaciones contables en tiempo real.",
     leaderId: usersMock[2].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "Finalizado",
     creationDate: "2025",
     endDate: "2025",
@@ -233,12 +233,12 @@ export const projectsMock: Project[] = [
   },
   // Ingeniería de Sistemas - Inteligencia Artificial
   {
-    id: 9,
+    projectId: 9,
     tittle: "Asistente virtual para orientación académica",
     description:
       "Chatbot basado en IA para guiar a estudiantes en procesos académicos y administrativos.",
     leaderId: usersMock[2].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "En curso",
     creationDate: "2025",
     endDate: "2030",
@@ -252,12 +252,12 @@ export const projectsMock: Project[] = [
   },
   // Contaduría Pública - Auditoría digital
   {
-    id: 10,
+    projectId: 10,
     tittle: "Blockchain para trazabilidad contable",
     description:
       "Aplicación de blockchain para garantizar la integridad y transparencia de registros contables.",
     leaderId: usersMock[2].userId,
-    researchesIds: [],
+    researcherIds: [],
     status: "Finalizado",
     creationDate: "2023",
     endDate: "2023",
@@ -273,98 +273,98 @@ export const projectsMock: Project[] = [
 
 export const newsMock: News[] = [
   {
-    id: "1",
-    title: "Participación en Congreso de Innovación",
+    newId: 1,
+    tittle: "Participación en Congreso de Innovación",
     excerpt: "El semillero presentó un proyecto en el Congreso Nacional...",
     content: "Contenido completo de la noticia...",
     category: "EVENT",
     date: "2025-07-15",
     imageUrl: "/template.png",
-    author: [],
+    authorId: 0,
     slug: "participacion-en-congreso",
     valid: true,
   },
   {
-    id: "2",
-    title: "Nuevo reconocimiento a la investigación",
+    newId: 2,
+    tittle: "Nuevo reconocimiento a la investigación",
     excerpt: "Nuestro semillero recibió un premio por su trabajo en...",
     content: "Contenido completo de la noticia...",
     category: "AWARDS",
     date: "2025-06-10",
     imageUrl: "/400x200.png",
-    author: [],
+    authorId: 0,
     slug: "reconocimiento-a-la-investigacion",
     valid: true,
   },
   {
-    id: "3",
-    title: "Publicación de artículo en revista científica",
+    newId: 3,
+    tittle: "Publicación de artículo en revista científica",
     excerpt: "Un nuevo artículo del semillero ha sido publicado en...",
     content: "Contenido completo de la noticia...",
     category: "PUBLICATION",
     date: "2024-05-20",
     imageUrl: "/template.png",
-    author: [],
+    authorId: 0,
     slug: "publicacion-articulo-revista",
     valid: true,
   },
 
   {
-    id: "4",
-    title: "Evento de networking con empresas",
+    newId: 4,
+    tittle: "Evento de networking con empresas",
     excerpt:
       "Organizamos un evento para conectar estudiantes con empresas del sector.",
     content: "Contenido completo de la noticia...",
     category: "EVENT",
     date: "2024-04-15",
     imageUrl: "/400x200.png",
-    author: [],
+    authorId: 0,
     slug: "evento-networking-empresas",
     valid: true,
   },
   {
-    id: "5",
-    title: "Semillero gana concurso de innovación",
+    newId: 5,
+    tittle: "Semillero gana concurso de innovación",
     excerpt:
       "Nuestro proyecto fue seleccionado como el mejor en el concurso anual.",
     content: "Contenido completo de la noticia...",
     category: "AWARDS",
     date: "2024-03-05",
     imageUrl: "/template.png",
-    author: [],
+    authorId: 0,
     slug: "semillero-gana-concurso-innovacion",
     valid: true,
   },
   {
-    id: "6",
-    title: "Nuevo proyecto de investigación iniciado",
+    newId: 6,
+    tittle: "Nuevo proyecto de investigación iniciado",
     excerpt:
       "Iniciamos un nuevo proyecto sobre inteligencia artificial aplicada a la educación.",
     content: "Contenido completo de la noticia...",
     category: "PUBLICATION",
     date: "2024-02-10",
     imageUrl: "/400x200.png",
-    author: [],
+    authorId: 0,
     slug: "nuevo-proyecto-investigacion-ia",
     valid: true,
   },
   {
-    id: "7",
-    title: "Semillero participa en feria de ciencia y tecnología",
+    newId: 7,
+    tittle: "Semillero participa en feria de ciencia y tecnología",
     excerpt:
       "Presentamos nuestros proyectos en la feria anual de ciencia y tecnología.",
     content: "Contenido completo de la noticia...",
     category: "EVENT",
     date: "2024-01-20",
     imageUrl: "/400x200.png",
-    author: [],
+    authorId: 0,
     slug: "participacion-feria-ciencia-tecnologia",
     valid: false,
   },
 ];
 
 // Asignar investigadores a los proyectos
-newsMock[0].author = [usersMock[1]];
-newsMock[1].author = [usersMock[2]];
-newsMock[2].author = [usersMock[0], usersMock[1]];
-newsMock[3].author = [usersMock[1]];
+newsMock[0].authorId = usersMock[1].userId;
+newsMock[1].authorId = usersMock[2].userId;
+newsMock[2].authorId = usersMock[0].userId;
+newsMock[3].authorId = usersMock[1].userId;

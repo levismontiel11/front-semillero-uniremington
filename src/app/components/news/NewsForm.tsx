@@ -1,10 +1,10 @@
 "use client";
 
-import { NewsFormData } from "@/app/types/New";
+import { NewsRequest } from "@/app/types/New";
 import { ChangeEvent, FormEvent } from "react";
 
 interface NewsFormProps {
-  formData: NewsFormData;
+  formData: NewsRequest;
   onChange: (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => void;
@@ -29,8 +29,8 @@ export default function NewsForm({
           </label>
           <input
             type="text"
-            name="title"
-            value={formData.title}
+            name="tittle"
+            value={formData.tittle}
             onChange={onChange}
             className="w-full mt-1 p-3 border rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition"
             required

@@ -1,12 +1,12 @@
 export interface Project {
-  id: number;
+  projectId: number;
   tittle: string;
   description: string;
+  researcherIds: number[];
   leaderId: number;
-  researchesIds: number[];
   status: string;
-  creationDate: number | string;
-  endDate: number | string;
+  creationDate: string;
+  endDate: string;
   researchArea: string;
   researchTopic: string;
   identifierArea: string;
@@ -23,7 +23,7 @@ export interface ProjectFormData
 }
 
 export interface ProjectFilter {
-  year: number | string;
+  year: string;
   identifer: string;
   status: string;
 }
@@ -31,11 +31,11 @@ export interface ProjectFilter {
 export interface ProjectRequest {
   tittle: string;
   description: string;
+  researcherIds: number[];
   leaderId: number;
-  researchesIds: number[];
   status: string;
-  creationDate: number | string;
-  endDate: number | string;
+  creationDate: string;
+  endDate: string;
   researchArea: string;
   researchTopic: string;
   identifierArea: string;

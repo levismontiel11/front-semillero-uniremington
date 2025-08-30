@@ -1,10 +1,9 @@
 "use client";
 
-import { createProject } from "@/app/apis/projects/CreateProject";
 import ProjectForm from "@/app/components/projects/ProjectForm";
-import { addProject } from "@/app/store/features/ProjectSlice";
 import { AppDispatch, RootState } from "@/app/store/store";
-import { Project, ProjectRequest } from "@/app/types/Project";
+import { createProjectThunk } from "@/app/store/thunks/projectsThunks";
+import { ProjectRequest } from "@/app/types/Project";
 import { createSlug } from "@/app/utils/slugname";
 import { ChangeEvent, FormEvent, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,13 +25,15 @@ export default function CreateProjectPage() {
     researchArea: "",
     researchTopic: "",
     identifierArea: "",
-    leaderId: 0,
-    researchesIds: [0],
+    leaderId: userAuth?.userId ?? 0,
+    researcherIds: [userAuth?.userId ?? 0],
     slug: "",
     status: "En curso",
     tittle: "",
     creationDate: today,
     endDate: "",
+    document: new File([], ""),
+    image: new File([], ""),
   };
 
   const [newProject, setNewProject] = useState<ProjectRequest>(initialState);
@@ -48,10 +49,27 @@ export default function CreateProjectPage() {
         [name]: files[0],
       }));
     } else {
-      setNewProject((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+      setNewProject((prev) => {
+        const updatedProject = {
+          ...prev,
+          [name]: value,
+        };
+
+        // Si el cambio es en researchTopic, buscar el identificador
+        if (name === "researchTopic") {
+          let matchedIdentifier = "";
+          for (const line of researchLines) {
+            const matchedTopic = line.topics.find((t) => t.name === value);
+            if (matchedTopic) {
+              matchedIdentifier = matchedTopic.identifer; // ojo, está con typo en tu mock: identifer
+              break;
+            }
+          }
+          updatedProject.identifierArea = matchedIdentifier;
+        }
+
+        return updatedProject;
+      });
     }
   };
 
@@ -74,17 +92,14 @@ export default function CreateProjectPage() {
         ...newProject,
         slug: slugTag,
         leaderId: userAuth.userId,
-        researchesIds: [userAuth.userId],
+        researcherIds: [userAuth.userId],
       };
 
-      const createdProject = await createProject(projectToStore);
-
-      dispatch(addProject(createdProject as Project));
+      await dispatch(createProjectThunk(projectToStore));
 
       MySwal.fire("¡Éxito!", "Proyecto creado con éxito", "success");
-      console.log("Proyecto creado:", projectToStore); 
+      console.log("Proyecto creado:", projectToStore);
 
-   
       setNewProject(initialState);
     } catch (error) {
       MySwal.fire("Error", "No se pudo crear el proyecto", "error");

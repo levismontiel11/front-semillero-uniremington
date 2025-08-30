@@ -2,7 +2,7 @@ import axios from "axios";
 import { Project, ProjectRequest } from "@/app/types/Project";
 
 export async function createProject(projectData: ProjectRequest) {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  const apiUrl = "http://localhost:8081";
 
   try {
     const formData = new FormData();
@@ -24,10 +24,9 @@ export async function createProject(projectData: ProjectRequest) {
       }
     );
 
-    return response.data; // ProjectDTO
+    return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
-      // error.response?.data es cualquier objeto que devuelva el backend
       console.error(
         "Error creating project:",
         error.response?.data || error.message
@@ -38,3 +37,4 @@ export async function createProject(projectData: ProjectRequest) {
     throw error;
   }
 }
+

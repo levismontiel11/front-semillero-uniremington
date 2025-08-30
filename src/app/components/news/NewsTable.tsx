@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { FaCheck, FaXmark, FaEye } from "react-icons/fa6";
-import { useDispatch } from "react-redux";
+import { FaCheck, FaEye, FaFaceLaughBeam } from "react-icons/fa6";
 import { useState } from "react";
 
 import { News } from "@/app/types/New";
 import { FaSearch } from "react-icons/fa";
-import { toggleValidNews } from "@/app/store/features/NewSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/app/store/store";
+import { approveNewsThunk } from "@/app/store/thunks/NewsThunks";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 interface NewsTableProps {
   news: News[];
@@ -22,14 +25,28 @@ export default function NewsTable({
   color,
   validState,
 }: NewsTableProps) {
-  const dispatch = useDispatch();
   const [search, setSearch] = useState("");
+
+  const dispatch = useDispatch<AppDispatch>();
+
+  const MySwal = withReactContent(Swal);
 
   const filteredNews = news.filter(
     (n) =>
-      n.title.toLowerCase().includes(search.toLowerCase()) ||
+      n.tittle.toLowerCase().includes(search.toLowerCase()) ||
       n.category.toLowerCase().includes(search.toLowerCase())
   );
+
+  const members = useSelector((state: RootState) => state.members);
+
+  const handleApprove = async (newId: number) => {
+    try {
+      await dispatch(approveNewsThunk(newId));
+      MySwal.fire("¡Éxito!", "Esta noticia fue aprobada", "success");
+    } catch {
+      MySwal.fire("¡Oh no!", "Ocurrio un error ", "error");
+    }
+  };
 
   return (
     <section className="mt-8">
@@ -80,15 +97,30 @@ export default function NewsTable({
             ) : (
               filteredNews.map((n) => (
                 <tr
-                  key={n.id}
+                  key={n.newId}
                   className="border-b bg-white hover:bg-gray-50 transition"
                 >
-                  <td className="px-6 py-4 font-medium">{n.title}</td>
+                  <td className="px-6 py-4 font-medium">{n.tittle}</td>
                   <td className="px-6 py-4">{n.category}</td>
                   <td className="px-6 py-4">{n.date}</td>
                   <td className="px-6 py-4">
-                    {n.author.map((a) => a.name).join(", ")}
+                    {Array.isArray(n.authorId)
+                      ? n.authorId
+                          .map((id) => {
+                            const member = members.users.find(
+                              (m) => m.userId === id
+                            );
+                            return member ? member.name : `ID: ${id}`;
+                          })
+                          .join(", ")
+                      : (() => {
+                          const member = members.users.find(
+                            (m) => m.userId === n.authorId
+                          );
+                          return member ? member.name : `ID: ${n.authorId}`;
+                        })()}
                   </td>
+
                   <td className="px-6 py-4 flex justify-center gap-3">
                     <Link
                       href={`/news/${n.slug}`}
@@ -99,20 +131,16 @@ export default function NewsTable({
                     </Link>
 
                     <button
-                      onClick={() => dispatch(toggleValidNews(n.id))}
+                      onClick={() => handleApprove(n.newId)}
                       className={`p-2.5 rounded-full transition ${
                         validState
-                          ? "bg-red-100 text-red-600 hover:bg-red-200"
+                          ? "bg-green-100 text-green-600 hover:bg-green-200"
                           : "bg-green-100 text-green-600 hover:bg-green-200"
                       }`}
-                      title={
-                        validState
-                          ? "Marcar como inválida"
-                          : "Marcar como válida"
-                      }
+                      title={validState ? "Marcar como inválida" : ""}
                     >
                       {validState ? (
-                        <FaXmark size={16} />
+                        <FaFaceLaughBeam size={16} />
                       ) : (
                         <FaCheck size={16} />
                       )}
@@ -133,10 +161,10 @@ export default function NewsTable({
           ) : (
             filteredNews.map((n) => (
               <div
-                key={n.id}
+                key={n.newId}
                 className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 flex flex-col gap-2"
               >
-                <h3 className="font-semibold text-gray-800">{n.title}</h3>
+                <h3 className="font-semibold text-gray-800">{n.tittle}</h3>
                 <p className="text-sm text-gray-500">
                   Categoría: <span className="font-medium">{n.category}</span>
                 </p>
@@ -146,9 +174,24 @@ export default function NewsTable({
                 <p className="text-sm text-gray-500">
                   Autor(es):{" "}
                   <span className="font-medium">
-                    {n.author.map((a) => a.name).join(", ")}
+                    {Array.isArray(n.authorId)
+                      ? n.authorId
+                          .map((id) => {
+                            const member = members.users.find(
+                              (m) => m.userId === id
+                            );
+                            return member ? member.name : `ID: ${id}`;
+                          })
+                          .join(", ")
+                      : (() => {
+                          const member = members.users.find(
+                            (m) => m.userId === n.authorId
+                          );
+                          return member ? member.name : `ID: ${n.authorId}`;
+                        })()}
                   </span>
                 </p>
+
                 <div className="flex justify-end gap-2 mt-2">
                   <Link
                     href={`/news/${n.slug}`}
@@ -159,17 +202,15 @@ export default function NewsTable({
                   </Link>
 
                   <button
-                    onClick={() => dispatch(toggleValidNews(n.id))}
+                    onClick={() => handleApprove(n.newId)}
                     className={`p-2 rounded-full transition ${
                       validState
-                        ? "bg-red-100 text-red-600 hover:bg-red-200"
+                        ? "bg-green-100 text-green-600 hover:bg-green-200"
                         : "bg-green-100 text-green-600 hover:bg-green-200"
                     }`}
-                    title={
-                      validState ? "Marcar como inválida" : "Marcar como válida"
-                    }
+                    title={validState ? "" : "Marcar como válida"}
                   >
-                    {validState ? <FaXmark /> : <FaCheck />}
+                    {validState ? <FaFaceLaughBeam /> : <FaCheck />}
                   </button>
                 </div>
               </div>

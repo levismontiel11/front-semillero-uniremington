@@ -22,7 +22,7 @@ export default function NewsPage() {
     return (
       (category ? n.category === category : true) &&
       (year ? new Date(n.date).getFullYear().toString() === year : true) &&
-      (keyword ? n.title.toLowerCase().includes(keyword.toLowerCase()) : true)
+      (keyword ? n.tittle.toLowerCase().includes(keyword.toLowerCase()) : true)
     );
   });
 
@@ -66,7 +66,7 @@ export default function NewsPage() {
       {paginatedNews.length > 0 ? (
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {paginatedNews.map((news) => (
-            <NewsCard key={news.id} news={news} />
+            <NewsCard key={news.newId} news={news} />
           ))}
         </div>
       ) : (
